@@ -182,4 +182,7 @@ button {
         padding: 20px;
     }
 
+    /* Hidden by JS for members */
+.hide-for-member { display: none !important; }
+    
 }
