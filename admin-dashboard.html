@@ -568,9 +568,71 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    onAuthStateChanged(auth, (user) => {
-      if (!user) window.location.href = "admin-login.html";
+    onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.href = "admin-login.html";
+    return;
+  }
+
+  // ✅ Check role and hide buttons if member
+  const roleDoc  = await getDoc(doc(db, "roles", user.email));
+  const userRole = roleDoc.exists() ? roleDoc.data().role : "member";
+
+  // Show user email in topbar
+  document.querySelector('.user-info').innerHTML =
+    `${user.email} &nbsp;
+     <span style="
+       background:${userRole === 'admin' ? '#fff3cd' : '#d4edda'};
+       color:${userRole === 'admin' ? '#856404' : '#155724'};
+       padding:3px 10px;
+       border-radius:12px;
+       font-size:0.78rem;
+       font-weight:600;
+     ">${userRole === 'admin' ? '🔐 Admin' : '👤 Member'}</span>`;
+
+  // ✅ Hide all Add/Edit/Delete buttons for members
+  if (userRole !== 'admin') {
+    // Hide all add buttons
+    document.querySelectorAll('.btn-primary').forEach(btn => {
+      btn.style.display = 'none';
     });
+
+    // Hide all edit/delete buttons (they load dynamically)
+    // So we override the functions to do nothing
+    window.openVendorModal    = () => {};
+    window.openSupplierModal  = () => {};
+    window.openToolboxModal   = () => {};
+    window.openSystemModal    = () => {};
+    window.openStationaryModal= () => {};
+    window.editVendor         = () => {};
+    window.editSupplier       = () => {};
+    window.editToolbox        = () => {};
+    window.editSystem         = () => {};
+    window.editStationary     = () => {};
+    window.deleteVendor       = () => {};
+    window.deleteSupplier     = () => {};
+    window.deleteToolbox      = () => {};
+    window.deleteSystem       = () => {};
+    window.deleteStationary   = () => {};
+
+    // Add view-only banner
+    const banner = document.createElement('div');
+    banner.style.cssText = `
+      background:#d4edda;
+      color:#155724;
+      padding:0.8rem 1.2rem;
+      border-radius:8px;
+      margin-bottom:1.5rem;
+      font-size:0.88rem;
+      font-weight:500;
+    `;
+    banner.textContent = 'ℹ️ You have View Only access. Contact admin to make changes.';
+    document.querySelector('.main-content').insertBefore(
+      banner,
+      document.querySelector('.topbar').nextSibling
+    );
+  }
+});
 
     document.getElementById("logoutBtn").addEventListener("click", async () => {
       await signOut(auth);
