@@ -181,8 +181,8 @@ button {
     .publication-list {
         padding: 20px;
     }
-
-    /* Hidden by JS for members */
-.hide-for-member { display: none !important; }
-    
 }
+
+    /* View only for members */
+.action-col, .action-btn { }
+.hide-for-member { display: none !important; }
