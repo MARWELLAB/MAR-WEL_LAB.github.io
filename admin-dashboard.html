@@ -684,7 +684,7 @@ async function loadVendors() {
         <td>${d.email || ''}</td>
         <td>${d.address || ''}</td>
         <td>${d.products || ''}</td>
-        <td>
+        <td class="action-col">
           <button class="action-btn edit-btn" onclick="editVendor('${docSnap.id}', '${d.vendorId}', '${d.name}', '${d.contact}', '${d.email || ''}', '${d.address || ''}', '${d.products || ''}')">Edit</button>
           <button class="action-btn delete-btn" onclick="deleteVendor('${docSnap.id}')">Delete</button>
         </td>
@@ -768,7 +768,7 @@ async function loadSuppliers() {
         <td>${d.email || ''}</td>
         <td>${d.address || ''}</td>
         <td>${d.materials || ''}</td>
-        <td>
+        <td class="action-col">
           <button class="action-btn edit-btn" onclick="editSupplier('${docSnap.id}', '${d.name}', '${d.contact}', '${d.email || ''}', '${d.address || ''}', '${d.materials || ''}')">Edit</button>
           <button class="action-btn delete-btn" onclick="deleteSupplier('${docSnap.id}')">Delete</button>
         </td>
@@ -853,7 +853,7 @@ document.getElementById("supplierForm").addEventListener("submit", async (e) => 
             <td>${d.condition || ''}</td>
             <td>${d.location || ''}</td>
             <td>${d.remarks || ''}</td>
-            <td>
+            <td class="action-col">
               <button class="action-btn edit-btn" onclick="editToolbox('${docSnap.id}', '${d.category}', '${d.name}', '${d.quantity}', '${d.condition}', '${d.location}', '${d.remarks}')">Edit</button>
               <button class="action-btn delete-btn" onclick="deleteToolbox('${docSnap.id}')">Delete</button>
             </td>
@@ -966,7 +966,7 @@ async function loadSystems() {
         <td>${d.userName   || ''}</td>
         <td>${d.userId     || ''}</td>
         <td>${d.location   || ''}</td>
-        <td>
+        <td class="action-col">
           <button class="action-btn edit-btn"
             onclick="editSystem(
               '${docSnap.id}',
@@ -1078,7 +1078,7 @@ async function loadStationary() {
           ">${d.availability || ''}</span>
         </td>
         <td>${d.verify       || ''}</td>
-        <td>
+        <td class="action-col">
           <button class="action-btn edit-btn"
             onclick="editStationary(
               '${docSnap.id}',
